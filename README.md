@@ -5,7 +5,7 @@ ClassMate AI es una herramienta basada en inteligencia artificial diseñada para
 
 ## La app
 
-**Pruébala aquí:** [ClassMate AI en Hugging Face](https://huggingface.co/spaces/TU-USUARIO/classmate-ai)
+**Pruébala aquí:** [ClassMate AI en Hugging Face](https://huggingface.co/spaces/glezdelcast/classmate-ai)
 
 ![ClassMate AI funcionando](app/captura.png)
 
