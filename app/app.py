@@ -46,7 +46,7 @@ CLASIFICADORES = {
 }
 
 
-@spaces.GPU
+@spaces.GPU(duration=20)
 def clasificar(texto, modelo):
     if not texto or not texto.strip():
         raise gr.Error("Escribe o pega un mensaje académico.")
