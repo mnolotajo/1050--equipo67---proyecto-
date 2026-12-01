@@ -4,10 +4,16 @@ Clasifica un texto académico (mensaje de un profesor, aviso, apunte) en:
 Tarea, Examen, Recordatorio o Tema de estudio, con zero-shot classification.
 El resultado es una SUGERENCIA: el estudiante puede corregirla antes de guardarla.
 """
+import os
 import time
 
 import gradio as gr
+import spaces
 from transformers import pipeline
+
+# En un Space con ZeroGPU, Hugging Face define SPACES_ZERO_GPU: los modelos van a la GPU.
+# En una computadora esa variable no existe: se quedan en la CPU.
+DISPOSITIVO = "cuda" if os.getenv("SPACES_ZERO_GPU") else "cpu"
 
 # Modelos del proyecto (README: DeBERTa como candidato, BGE-M3 como alternativa multilingüe)
 MODELOS = {
@@ -33,21 +39,19 @@ EJEMPLOS = [
     ["Para la próxima semana lean el capítulo 5 sobre redes neuronales y repasen el concepto de backpropagation.", list(MODELOS)[0]],
 ]
 
-_cache = {}
+# Los dos modelos se cargan una sola vez al arrancar la app (ZeroGPU lo pide así).
+CLASIFICADORES = {
+    nombre: pipeline("zero-shot-classification", model=ident, device=DISPOSITIVO)
+    for nombre, ident in MODELOS.items()
+}
 
 
-def cargar_modelo(nombre):
-    """Carga el modelo una sola vez (la primera vez descarga los pesos)."""
-    if nombre not in _cache:
-        _cache[nombre] = pipeline("zero-shot-classification", model=MODELOS[nombre])
-    return _cache[nombre]
-
-
+@spaces.GPU
 def clasificar(texto, modelo):
     if not texto or not texto.strip():
         raise gr.Error("Escribe o pega un mensaje académico.")
 
-    clasificador = cargar_modelo(modelo)
+    clasificador = CLASIFICADORES[modelo]
     inicio = time.perf_counter()
     res = clasificador(
         texto,
@@ -84,8 +88,10 @@ def limpiar():
 with gr.Blocks(title="ClassMate AI") as demo:
     gr.Markdown(
         "# 🎓 ClassMate AI\n"
-        "Pega un mensaje de un profesor, un aviso o un apunte y te sugiero en qué categoría va. "
-        "**No pegues datos personales ni confidenciales.**"
+        "Para estudiantes universitarios: pega un mensaje de un profesor, un aviso o un apunte "
+        "y te sugiero si es **Tarea, Examen, Recordatorio o Tema de estudio**.\n\n"
+        "⚠️ **El modelo puede equivocarse:** lo que ves es una sugerencia y tú decides la categoría final. "
+        "No pegues datos personales ni confidenciales; la app no guarda nada al cerrarla."
     )
 
     sugerida_estado = gr.State("")

@@ -3,6 +3,27 @@
 
 ClassMate AI es una herramienta basada en inteligencia artificial diseñada para ayudar a estudiantes universitarios a organizar su información académica. El sistema recibe textos como instrucciones de profesores, avisos de clase y pendientes escolares, y utiliza un modelo de clasificación de lenguaje para identificar y separar la información en categorías como tareas, exámenes, recordatorios y temas de estudio. Su objetivo es facilitar la organización de actividades académicas, reducir el tiempo dedicado a ordenar información y ayudar a los estudiantes a consultar sus responsabilidades de manera más clara.
 
+## La app
+
+**Pruébala aquí:** [ClassMate AI en Hugging Face](https://huggingface.co/spaces/TU-USUARIO/classmate-ai)
+
+![ClassMate AI funcionando](app/captura.png)
+
+La app sugiere si un texto académico es una tarea, un examen, un recordatorio o un tema de estudio. Como mitigación ética, la categoría es solo una sugerencia que el estudiante revisa y corrige antes de guardarla, la app avisa cuando el modelo no está seguro y no guarda ningún dato al cerrarse.
+
+### Cómo correrla en local
+
+```bash
+cd app
+python -m venv .venv
+source .venv/Scripts/activate
+pip install -r requirements.txt
+pip install gradio spaces
+python app.py
+```
+
+Abre http://127.0.0.1:7860 en el navegador. La receta del Space no incluye gradio, por eso en local se instala aparte.
+
 ## 2. Equipo
 
 | Nombre completo | Papel en el proyecto |

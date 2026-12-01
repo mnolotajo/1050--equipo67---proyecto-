@@ -1,0 +1,1 @@
+Para la próxima semana lean el capítulo 5 sobre redes neuronales y repasen el concepto de backpropagation.
