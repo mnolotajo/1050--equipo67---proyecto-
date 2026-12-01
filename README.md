@@ -8,6 +8,8 @@ ClassMate AI es una herramienta basada en inteligencia artificial diseñada para
 **Pruébala aquí:** [ClassMate AI en Hugging Face](https://huggingface.co/spaces/glezdelcast/classmate-ai)
 
 ![ClassMate AI funcionando](app/captura.png)
+**Documento final:** [in1050-equipo67-documento-final.pdf](docs/in1050-equipo67-documento-final.pdf)
+
 
 La app sugiere si un texto académico es una tarea, un examen, un recordatorio o un tema de estudio. Como mitigación ética, la categoría es solo una sugerencia que el estudiante revisa y corrige antes de guardarla, la app avisa cuando el modelo no está seguro y no guarda ningún dato al cerrarse.
 
